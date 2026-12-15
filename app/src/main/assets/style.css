@@ -1,0 +1,39 @@
+* { box-sizing:border-box }
+[hidden] {display:none!important}
+body {margin:auto; padding:22px 20px; max-width:620px; background:#f7f8f2; color:#163e35; font:16px/1.45 system-ui,sans-serif}
+header,nav,.row {display:flex; align-items:center; gap:10px; justify-content:space-between}
+header {font-weight:750; font-size:25px; letter-spacing:-1px}
+button {border:none; border-radius:15px; background:#124f42; color:white; padding:12px; min-height:46px; font:600 15px system-ui; cursor:pointer}
+button:active {opacity:.76}
+#add {margin-left:auto; padding:0 16px; border-radius:24px}
+nav {margin:24px 0 12px; background:#e6ebe2; padding:4px; border-radius:18px}
+nav button,.row button {flex:1}
+nav button,#edit,.cancel,#remove {background:transparent; color:#476158}
+nav [aria-pressed=true] {background:white; color:#124f42; box-shadow:0 2px 6px #19322512}
+#count {font-size:13px; margin-left:3px}
+strong,#edit,p {font-size:14px; color:#536b62}
+#edit {flex:none; text-decoration:underline; text-underline-offset:4px}
+#card {width:100%; min-height:300px; height:49vh; display:flex; flex-direction:column; align-items:center; padding:26px 22px; background:radial-gradient(circle at 110% -10%,#ffffff12 26%,transparent 26.2%),radial-gradient(circle at -15% 110%,#ffffff0d 31%,transparent 31.2%),#124f42; color:white; border-radius:28px; box-shadow:0 10px 0 -4px #b6d4bd,0 20px 0 -9px #dae6d6; margin-bottom:32px}
+#side {text-transform:uppercase; font-size:12px; letter-spacing:2px; color:#cefa89}
+#copy {margin:auto 0; overflow:auto; width:100%; padding:16px 0; font:600 29px/1.3 system-ui; white-space:pre-wrap; overflow-wrap:anywhere}
+#copy.long {font-size:19px; text-align:left}
+#hint {font-size:14px; font-weight:500; color:#dcf4df}
+#card.back {background:#ddf6b6; color:#123e34}
+.back #side,.back #hint {color:#315e42}
+p,#empty {text-align:center}
+#miss {background:#ffe0d2; color:#853b20}
+#actions button {min-height:54px}
+#list button {display:block; text-align:left; width:100%; margin-bottom:10px; padding:16px; background:white; color:#163e35; border:1px solid #dfe6dc; overflow-wrap:anywhere}
+small {display:block; margin-top:8px; color:#52695f; font-weight:400}
+dialog {width:min(92%,480px); padding:22px; border:0; border-radius:22px; color:inherit; max-height:90vh}
+dialog::backdrop {background:#09261eba}
+h2 {margin-top:0}
+textarea {display:block; width:100%; border:1px solid #bdcbc4; border-radius:12px; margin:6px 0 16px; padding:10px; font:16px system-ui}
+.cancel {background:#edf1ea}
+#remove,#error {color:#a43424; width:100%; margin-top:12px}
+#destroy {background:#a43424}
+@media (max-height:650px) {
+  body {padding-top:8px}
+  nav {margin:8px 0 0}
+  #card {min-height:190px;height:42vh;padding:14px}
+}

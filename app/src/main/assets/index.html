@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Flashcards</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#124f42"/><path fill="#cefa89" d="M5 13L17 7L29 13L17 19Z M5 17L17 23L29 17V21L17 27L5 21Z"/></svg>
+  Flashcards
+  <button id="add">＋ Add card</button>
+</header>
+<nav><button id="study">Study</button><button id="library">My cards <span id="count"></span></button></nav>
+<p role="alert" hidden id="error">Unable to access saved cards. Check device storage and reopen Flashcards.</p>
+<main hidden id="practice">
+  <div class="row"><strong id="reviews"></strong><button id="edit">Edit card</button></div>
+  <button id="card">
+    <span id="side"></span>
+    <span id="copy"></span>
+    <span id="hint"></span>
+  </button>
+  <section id="actions" hidden>
+    <p>Did you know the answer?</p>
+    <div class="row"><button id="miss">✕　Missed it</button><button id="know">✓　Knew it</button></div>
+  </section>
+  <p id="note">Cards you miss appear more often.</p>
+</main>
+<main id="collection" hidden>
+  <p>Tap a card to edit it. Higher scores mean more practice.</p>
+  <div id="list"></div>
+</main>
+<main hidden id="empty"><h1>Start your deck</h1><p>Add a question and answer to begin studying.</p><button id="first">Add your first card</button></main>
+<dialog id="editor">
+  <form id="form">
+    <h2 id="heading"></h2>
+    <label>Question<textarea id="question" required rows="3"></textarea></label>
+    <label>Answer<textarea id="answer" required rows="4"></textarea></label>
+    <div class="row"><button type="button" class="cancel">Cancel</button><button>Save card</button></div>
+    <button type="button" id="remove">Delete card</button>
+  </form>
+  <section hidden id="confirm">
+    <h2>Delete this card?</h2>
+    <p>This also removes its study score.</p>
+    <div class="row"><button class="cancel" id="keep">Keep card</button><button id="destroy">Delete</button></div>
+  </section>
+</dialog>
+<script src="deck.js"></script>
+<script src="app.js"></script>
+</html>

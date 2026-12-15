@@ -1,0 +1,13 @@
+# Flashcards
+
+Offline flashcards for Android 8.0 and up. Add a card, tap to reveal its answer, then choose Missed it or Knew it. Open My cards to edit or delete cards. The deck starts empty. Cards and scores live in WebView local storage on this device. Clearing app data or uninstalling erases them.
+
+Scores begin at 4. A miss adds 2 and a hit subtracts 1, bounded to 1–20. Each draw uses the score as its weight, multiplying the most recently reviewed card’s weight by 0.15 for that draw. Immediate repeats are possible. Editing keeps the score.
+
+## Build
+
+Use JDK 17, Gradle 8.9 and Android SDK platform 35 with the SDK location configured through ANDROID_HOME or local.properties. Run `gradle :app:assembleDebug` from the project root. The first build needs internet access to download dependencies. Install with `adb install -r app/build/outputs/apk/debug/app-debug.apk` on a connected device. The included GitHub Actions workflow also builds a downloadable debug artifact when pushed to GitHub.
+
+## Test
+
+Run `node --test` with Node 20 or newer. These tests cover selection and simulated page interactions. On a device, also check keyboard resizing, Back navigation, long card scrolling, and persistence after closing the app.
