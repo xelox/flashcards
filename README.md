@@ -1,6 +1,8 @@
 # Flashcards
 
-Offline flashcards for Android 8.0 and up. Add a card, tap to reveal its answer, then choose Missed it or Knew it. Open My cards to edit or delete cards. The deck starts empty. Cards and scores live in WebView local storage on this device. Clearing app data or uninstalling erases them.
+Offline flashcards for Android 8.0 and up. Add a card, tap to reveal its answer, then choose Missed it or Knew it. Expand Cards in this category below the practice card to edit or delete cards. The deck starts empty. Cards and scores live in WebView local storage on this device. Clearing app data or uninstalling erases them.
+
+Tap the current category to open the category panel. Choose ＋ New to create a category or Edit selected to rename or delete the selected category. Deleting a category moves its cards and scores to another category you choose. Keep at least one category. Change a card’s category in the editor to move it with its score. Existing uncategorized cards appear in Study. Open Settings from the sliders icon to select System, Light or Dark, enlarge card text or disable flip animations. Preferences are saved locally.
 
 Scores begin at 4. A miss adds 2 and a hit subtracts 1, bounded to 1–20. Each draw uses the score as its weight, multiplying the most recently reviewed card’s weight by 0.15 for that draw. Immediate repeats are possible. Editing keeps the score.
 

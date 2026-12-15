@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="page">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
@@ -8,9 +8,36 @@
 <header>
   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#124f42"/><path fill="#cefa89" d="M5 13L17 7L29 13L17 19Z M5 17L17 23L29 17V21L17 27L5 21Z"/></svg>
   Flashcards
-  <button id="add">＋ Add card</button>
+  <button id="settingsButton" class="quiet" aria-label="Settings">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/>
+      <circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>
+    </svg>
+  </button>
 </header>
-<nav><button id="study">Study</button><button id="library">My cards <span id="count"></span></button></nav>
+<div class="row tools">
+  <button id="category" class="picker" aria-label="Choose category"></button>
+  <button id="add">＋ Add card</button>
+</div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="row"><h2 id="settingsTitle">Settings</h2><button class="quiet" id="done">Done</button></div>
+  <h3>Appearance</h3>
+  <div id="theme" class="row choices" role="group" aria-label="Theme">
+    <button id="system">System</button><button id="light">Light</button><button id="dark">Dark</button>
+  </div>
+  <p>System follows your device’s light or dark mode.</p>
+  <h3>Practice</h3>
+  <label class="row">Larger card text<input type="checkbox" id="large"></label>
+  <label class="row">Animate card flips<input type="checkbox" id="animate"></label>
+</dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="row"><h2 id="pickerTitle">Categories</h2><button class="quiet" id="closePicker">Close</button></div>
+  <div id="options"></div>
+  <div class="row" id="management">
+    <button id="manage" class="cancel">Edit selected</button>
+    <button id="create">＋ New</button>
+  </div>
+</dialog>
 <p role="alert" hidden id="error">Unable to access saved cards. Check device storage and reopen Flashcards.</p>
 <main hidden id="practice">
   <div class="row"><strong id="reviews"></strong><button id="edit">Edit card</button></div>
@@ -25,14 +52,30 @@
   </section>
   <p id="note">Cards you miss appear more often.</p>
 </main>
-<main id="collection" hidden>
+<details id="collection" hidden>
+  <summary>Cards in this category (<span id="count"></span>)</summary>
   <p>Tap a card to edit it. Higher scores mean more practice.</p>
   <div id="list"></div>
-</main>
+</details>
 <main hidden id="empty"><h1>Start your deck</h1><p>Add a question and answer to begin studying.</p><button id="first">Add your first card</button></main>
+<dialog id="creator">
+  <form id="categoryForm">
+    <h2 id="categoryTitle">New category</h2>
+    <label>Category name<input id="categoryName" required autocomplete="off"></label>
+    <div class="row"><button type="button" class="cancel" id="cancelCategory">Cancel</button><button id="saveCategory">Create</button></div>
+    <button type="button" id="removeCategory" hidden>Delete category</button>
+    <p id="lastCategory" hidden>Create another category before deleting this one.</p>
+  </form>
+  <section id="categoryConfirm" hidden>
+    <h2 id="deleteTitle"></h2>
+    <div id="moveLabel"><span id="moveText"></span><button class="picker" id="moveTo"></button></div>
+    <div class="row"><button id="keepCategory" class="cancel">Cancel</button><button id="deleteCategory">Delete</button></div>
+  </section>
+</dialog>
 <dialog id="editor">
   <form id="form">
     <h2 id="heading"></h2>
+    <label for="destination">Category</label><button type="button" class="picker" id="destination"></button>
     <label>Question<textarea id="question" required rows="3"></textarea></label>
     <label>Answer<textarea id="answer" required rows="4"></textarea></label>
     <div class="row"><button type="button" class="cancel">Cancel</button><button>Save card</button></div>

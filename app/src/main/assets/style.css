@@ -1,15 +1,15 @@
 * { box-sizing:border-box }
 [hidden] {display:none!important}
 body {margin:auto; padding:22px 20px; max-width:620px; background:#f7f8f2; color:#163e35; font:16px/1.45 system-ui,sans-serif}
-header,nav,.row {display:flex; align-items:center; gap:10px; justify-content:space-between}
-header {font-weight:750; font-size:25px; letter-spacing:-1px}
+header,.choices,.row {display:flex; align-items:center; gap:10px; justify-content:space-between}
+header {justify-content:flex-start; font-weight:750; font-size:25px; letter-spacing:-1px}
 button {border:none; border-radius:15px; background:#124f42; color:white; padding:12px; min-height:46px; font:600 15px system-ui; cursor:pointer}
 button:active {opacity:.76}
-#add {margin-left:auto; padding:0 16px; border-radius:24px}
-nav {margin:24px 0 12px; background:#e6ebe2; padding:4px; border-radius:18px}
-nav button,.row button {flex:1}
-nav button,#edit,.cancel,#remove {background:transparent; color:#476158}
-nav [aria-pressed=true] {background:white; color:#124f42; box-shadow:0 2px 6px #19322512}
+#add {flex:none; margin-left:auto; padding:0 16px; border-radius:24px}
+.choices {margin:24px 0 12px; background:#e6ebe2; padding:4px; border-radius:18px}
+.choices button,.row button {flex:1}
+.choices button,#edit,.cancel,#remove {background:transparent; color:#476158}
+.choices [aria-pressed=true] {background:white; color:#124f42; box-shadow:0 2px 6px #19322512}
 #count {font-size:13px; margin-left:3px}
 strong,#edit,p {font-size:14px; color:#536b62}
 #edit {flex:none; text-decoration:underline; text-underline-offset:4px}
@@ -30,10 +30,58 @@ dialog::backdrop {background:#09261eba}
 h2 {margin-top:0}
 textarea {display:block; width:100%; border:1px solid #bdcbc4; border-radius:12px; margin:6px 0 16px; padding:10px; font:16px system-ui}
 .cancel {background:#edf1ea}
-#remove,#error {color:#a43424; width:100%; margin-top:12px}
-#destroy {background:#a43424}
+#removeCategory,#remove,#error {color:#a43424; width:100%; margin-top:12px}
+#deleteCategory,#destroy {background:#a43424}
 @media (max-height:650px) {
   body {padding-top:8px}
-  nav {margin:8px 0 0}
+  .choices {margin:8px 0 0}
   #card {min-height:190px;height:42vh;padding:14px}
 }
+input:not([type=checkbox]) {min-width:0; min-height:44px; padding:8px; border:1px solid #bdcbc4; border-radius:12px; background:white; color:inherit; font:inherit}
+input:not([type=checkbox]) {display:block; width:100%; margin:6px 0 16px}
+.tools {margin-top:18px; gap:6px; font-size:15px; font-weight:600}
+
+#create {background:#ddf6b6; color:#123e34; padding:8px}
+.choices {margin-top:10px}
+.dark {color-scheme:dark}
+.dark body {background:#101d19; color:#ecf7ef}
+.dark .choices,.dark .cancel {background:#233830}
+.dark :is(input,textarea,dialog,#list button,.choices [aria-pressed=true]) {background:#304940; color:#ecf7ef; border-color:#557165}
+.dark :is(strong,p,small,#edit,.cancel,.choices button,#remove,#error) {color:#bfd5cb}
+.dark :is(#removeCategory,#remove,#error) {color:#ffb5a2}
+.dark #card {box-shadow:0 10px 0 -4px #385c4d,0 20px 0 -9px #223a30}
+.dark #card.back {background:#334e30; color:#efffe5}
+.dark .back :is(#side,#hint) {color:#cefa89}
+.dark :is(#add,#know,form button:not(.cancel):not(#remove):not(#removeCategory)) {background:#cefa89; color:#123e34}
+@media (max-width:360px) {
+  body {padding-inline:10px}
+  header {font-size:21px}
+}
+#removeCategory {background:transparent}
+#deleteTitle {overflow-wrap:anywhere}
+:root {--soft:#e6ebe2; --accent:#124f42; --line:#bdcbc4}
+.dark {--soft:#233830; --accent:#cefa89; --line:#557165}
+.quiet {background:transparent; color:var(--accent)}
+#settingsButton {margin-left:auto; display:grid; place-items:center}
+.picker {background:var(--soft); color:inherit; width:100%; min-width:0; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-right:34px; position:relative}
+.picker::after {content:""; position:absolute; right:16px; top:17px; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg)}
+#category {flex:1; width:auto}
+#destination,#moveTo,.dark #form #destination {background:var(--soft); color:inherit; margin:6px 0 16px}
+#picker[open] {display:flex; flex-direction:column; gap:14px; padding:16px}
+dialog .row h2 {margin:0}
+#options {overflow:auto}
+#options button {display:flex; justify-content:space-between; gap:12px; text-align:left; overflow-wrap:anywhere; background:transparent; color:inherit; width:100%}
+#options span {font-weight:400}
+#options [aria-pressed=true] {background:var(--soft); color:var(--accent)}
+#management {border-top:1px solid var(--line); padding-top:14px}
+#settings {width:100%; height:100%; max-width:620px; max-height:100%; border-radius:0; margin:auto; background:#f7f8f2}
+.dark #settings {background:#101d19}
+#settings label {padding:14px 0; border-top:1px solid var(--line)}
+#settings input {width:22px; height:22px; accent-color:var(--accent)}
+#settings p {text-align:left}
+#settings h3 {margin:28px 0 12px}
+#theme {gap:2px; margin:0}
+#theme button {padding:8px}
+.large #copy {font-size:36px}
+.large #copy.long {font-size:24px}
+summary {padding:16px 0; cursor:pointer; font-weight:600; color:var(--accent); border-top:1px solid var(--line)}
