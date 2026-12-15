@@ -11,3 +11,9 @@ Use JDK 17, Gradle 8.9 and Android SDK platform 35 with the SDK location configu
 ## Test
 
 Run `node --test` with Node 20 or newer. These tests cover selection and simulated page interactions. On a device, also check keyboard resizing, Back navigation, long card scrolling, and persistence after closing the app.
+
+## GitHub releases
+
+Push a new tag like `v1.0.1` to create a release with Flashcards-debug.apk, or publish a release in GitHub using a commit that includes this workflow. Branch pushes only produce Actions artifacts.
+
+For an existing release, open Actions → Android debug APK → Run workflow on the default branch. Enter the exact release tag. The build uses the tagged source and skips an existing Flashcards-debug.apk. The APK uses a temporary debug signing key. Different builds may require uninstalling the previous app, which erases local cards.
